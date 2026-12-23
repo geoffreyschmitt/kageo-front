@@ -172,7 +172,8 @@ export default function Wishlist({
   // editing/deleting is only safe if no one has interacted with it yet
   // (no reservations/purchases/suggestions, no pot, no comments).
   const canEditWishlist = userIsOwner && (!isHistory || !hasActivity)
-  const canDeleteWishlist = userIsOwner && isHistory && !hasActivity
+  const canDeleteWishlist = userIsOwner && !hasActivity
+  // The notice only concerns the history view, where activity locks editing too.
   const showLockedNotice = userIsOwner && isHistory && hasActivity
 
   // An empty bound means "no limit", so a wish above any fixed ceiling is never hidden by default.
